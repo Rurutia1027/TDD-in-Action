@@ -25,14 +25,14 @@ jobs:
           cache: maven
 
       - name: Run tests (with coverage)
-        run: ./mvnw -B test
+        run: cd posts && ./mvnw -B test
 
       - name: Upload surefire test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: surefire-reports
-          path: target/surefire-reports/**
+          path: posts/target/surefire-reports/**
           if-no-files-found: warn
 
       - name: Upload JaCoCo coverage report
@@ -40,6 +40,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: jacoco-report
-          path: target/site/jacoco/**
+          path: posts/target/site/jacoco/**
           if-no-files-found: warn
 
