@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: posts
+  sql:
+    init:
+      mode: always
